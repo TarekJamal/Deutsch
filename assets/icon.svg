@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="برونو">
+  <defs>
+    <linearGradient id="fur" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#cf9558"/>
+      <stop offset="0.6" stop-color="#a9713b"/>
+      <stop offset="1" stop-color="#855023"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#fcf2df"/>
+      <stop offset="1" stop-color="#e6cda8"/>
+    </linearGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ef4747"/>
+      <stop offset="1" stop-color="#b51818"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="12" stdDeviation="9" flood-color="#000000" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="118" fill="#181310"/>
+  <path d="M 512 0 L 512 210 L 250 0 Z" fill="#d92b2b"/>
+  <circle cx="430" cy="92" r="92" fill="#f2b705"/>
+  <path d="M 0 512 L 0 372 L 186 512 Z" fill="#1f5fbf"/>
+  <circle cx="84" cy="94" r="56" fill="#f5efe2" opacity="0.12"/>
+
+  <g filter="url(#soft)" transform="translate(0 16)">
+    <!-- ears -->
+    <circle cx="168" cy="178" r="55" fill="#a9713b" stroke="#5f3413" stroke-width="7"/>
+    <circle cx="344" cy="178" r="55" fill="#a9713b" stroke="#5f3413" stroke-width="7"/>
+    <circle cx="168" cy="178" r="27" fill="#e8c99b"/>
+    <circle cx="344" cy="178" r="27" fill="#e8c99b"/>
+
+    <!-- head -->
+    <path d="M 112 254 C 112 178 164 142 256 142 C 348 142 400 178 400 254 C 400 346 342 396 256 396 C 170 396 112 346 112 254 Z"
+          fill="url(#fur)" stroke="#5f3413" stroke-width="7"/>
+
+    <!-- muzzle -->
+    <ellipse cx="256" cy="308" rx="90" ry="64" fill="url(#belly)" stroke="#d7bb92" stroke-width="4"/>
+    <ellipse cx="256" cy="286" rx="29" ry="20" fill="#261a10"/>
+    <path d="M 256 304 L 256 326" stroke="#261a10" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 256 326 C 234 350 210 342 208 326" fill="none" stroke="#261a10" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 256 326 C 278 350 302 342 304 326" fill="none" stroke="#261a10" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- eyes -->
+    <ellipse cx="198" cy="246" rx="14" ry="18" fill="#261a10"/>
+    <ellipse cx="314" cy="246" rx="14" ry="18" fill="#261a10"/>
+    <circle cx="203" cy="240" r="5" fill="#fff8ea"/>
+    <circle cx="319" cy="240" r="5" fill="#fff8ea"/>
+    <path d="M 174 216 Q 198 206 222 216" fill="none" stroke="#5f3413" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 290 216 Q 314 206 338 216" fill="none" stroke="#5f3413" stroke-width="7" stroke-linecap="round" opacity="0.5"/>
+
+    <!-- scarf -->
+    <path d="M 158 344 C 188 378 324 378 354 344 L 366 382 C 330 418 182 418 146 382 Z" fill="url(#scarf)" stroke="#7d1414" stroke-width="5"/>
+    <path d="M 152 366 C 186 394 326 394 360 366" fill="none" stroke="#f2b705" stroke-width="12" stroke-linecap="round"/>
+    <path d="M 146 382 C 182 418 330 418 366 382" fill="none" stroke="#f5efe2" stroke-width="9" stroke-linecap="round"/>
+  </g>
+
+  <!-- small pretzel -->
+  <g transform="translate(256 454) scale(0.72)">
+    <path d="M -30 8 C -38 -16 -14 -30 0 -16 C 14 -30 38 -16 30 8 C 22 28 -22 28 -30 8 Z
+             M -16 0 C -16 -10 -6 -11 0 -4 C 6 -11 16 -10 16 0 C 16 8 -16 8 -16 0 Z"
+          fill="none" stroke="#f2b705" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+</svg>

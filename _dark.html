@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script>
+    try {
+      var key = "bruno_de_v1";
+      var s = JSON.parse(localStorage.getItem(key) || "{}");
+      s.settings = Object.assign({}, s.settings, { theme: "dark" });
+      localStorage.setItem(key, JSON.stringify(s));
+    } catch (e) { /* ignore */ }
+    location.replace("./");
+  </script>
+</head>
+<body></body>
+</html>

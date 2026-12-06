@@ -1,0 +1,40 @@
+{
+  "name": "برونو — تعلّم الألمانية من الصفر",
+  "short_name": "برونو",
+  "description": "تطبيق عربي ممتع لتعلّم اللغة الألمانية من الصفر بالصوت واللعب: دروس قصيرة، نطق ألماني، der/die/das، ألعاب، وتحديات يومية.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4ecdd",
+  "theme_color": "#181310",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

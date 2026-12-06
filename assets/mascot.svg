@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="برونو">
+  <defs>
+    <linearGradient id="fur" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#c58a4f"/>
+      <stop offset="0.55" stop-color="#a9713b"/>
+      <stop offset="1" stop-color="#8a5528"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#fbf0dc"/>
+      <stop offset="1" stop-color="#e8d2b0"/>
+    </linearGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e63b3b"/>
+      <stop offset="1" stop-color="#b91f1f"/>
+    </linearGradient>
+    <radialGradient id="cheek" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e8796e" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#e8796e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="11" flood-color="#2a1808" flood-opacity="0.28"/>
+    </filter>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="200" cy="356" rx="96" ry="15" fill="#2a1808" opacity="0.22" filter="url(#blur)"/>
+
+  <g filter="url(#soft)">
+    <!-- body -->
+    <path d="M 112 292 C 112 236 146 206 200 206 C 254 206 288 236 288 292 C 288 332 256 348 200 348 C 144 348 112 332 112 292 Z" fill="url(#fur)" stroke="#6d3f1b" stroke-width="5"/>
+    <ellipse cx="200" cy="300" rx="54" ry="42" fill="url(#belly)" opacity="0.95"/>
+
+    <!-- arms -->
+    <ellipse cx="111" cy="270" rx="24" ry="42" transform="rotate(18 111 270)" fill="#a9713b" stroke="#6d3f1b" stroke-width="5"/>
+    <ellipse cx="289" cy="270" rx="24" ry="42" transform="rotate(-18 289 270)" fill="#a9713b" stroke="#6d3f1b" stroke-width="5"/>
+
+    <!-- ears -->
+    <circle cx="126" cy="108" r="42" fill="#a9713b" stroke="#6d3f1b" stroke-width="5"/>
+    <circle cx="274" cy="108" r="42" fill="#a9713b" stroke="#6d3f1b" stroke-width="5"/>
+    <circle cx="126" cy="108" r="21" fill="#e8c99b"/>
+    <circle cx="274" cy="108" r="21" fill="#e8c99b"/>
+
+    <!-- head -->
+    <path d="M 96 156 C 96 102 140 76 200 76 C 260 76 304 102 304 156 C 304 218 264 250 200 250 C 136 250 96 218 96 156 Z" fill="url(#fur)" stroke="#6d3f1b" stroke-width="5"/>
+
+    <!-- muzzle -->
+    <ellipse cx="200" cy="196" rx="66" ry="48" fill="url(#belly)" stroke="#d7bb92" stroke-width="3"/>
+    <ellipse cx="200" cy="180" rx="22" ry="15" fill="#2a1c10"/>
+    <path d="M 200 194 L 200 210" stroke="#2a1c10" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 200 210 C 184 228 168 222 166 210" fill="none" stroke="#2a1c10" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 200 210 C 216 228 232 222 234 210" fill="none" stroke="#2a1c10" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- eyes -->
+    <ellipse cx="158" cy="156" rx="11" ry="14" fill="#241a12"/>
+    <ellipse cx="242" cy="156" rx="11" ry="14" fill="#241a12"/>
+    <circle cx="162" cy="151" r="4" fill="#fff8ea"/>
+    <circle cx="246" cy="151" r="4" fill="#fff8ea"/>
+    <path d="M 140 132 Q 158 124 176 132" fill="none" stroke="#6d3f1b" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 224 132 Q 242 124 260 132" fill="none" stroke="#6d3f1b" stroke-width="5" stroke-linecap="round" opacity="0.55"/>
+
+    <!-- cheeks -->
+    <circle cx="130" cy="190" r="16" fill="url(#cheek)"/>
+    <circle cx="270" cy="190" r="16" fill="url(#cheek)"/>
+
+    <!-- scarf: black / red / gold -->
+    <path d="M 128 238 C 148 264 252 264 272 238 L 282 268 C 254 296 146 296 118 268 Z" fill="url(#scarf)" stroke="#7d1414" stroke-width="4"/>
+    <path d="M 124 254 C 148 276 252 276 276 254" fill="none" stroke="#f2b705" stroke-width="11" stroke-linecap="round"/>
+    <path d="M 118 268 C 146 296 254 296 282 268" fill="none" stroke="#181310" stroke-width="9" stroke-linecap="round"/>
+    <path d="M 236 288 L 262 342 L 288 330 L 266 282 Z" fill="#b91f1f" stroke="#7d1414" stroke-width="4"/>
+    <path d="M 250 302 L 276 292" stroke="#f2b705" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- pretzel badge -->
+    <g transform="translate(200 300) scale(0.9)">
+      <path d="M -26 6 C -32 -14 -12 -26 0 -14 C 12 -26 32 -14 26 6 C 20 22 -20 22 -26 6 Z
+               M -14 0 C -14 -8 -5 -9 0 -3 C 5 -9 14 -8 14 0 C 14 7 -14 7 -14 0 Z"
+            fill="none" stroke="#f2b705" stroke-width="7" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#f2b705">
+    <path d="M 78 96 L 84 112 L 100 118 L 84 124 L 78 140 L 72 124 L 56 118 L 72 112 Z" opacity="0.95"/>
+    <path d="M 338 78 L 342 89 L 353 93 L 342 97 L 338 108 L 334 97 L 323 93 L 334 89 Z" opacity="0.8"/>
+    <path d="M 344 292 L 347 300 L 355 303 L 347 306 L 344 314 L 341 306 L 333 303 L 341 300 Z" opacity="0.65"/>
+  </g>
+</svg>
