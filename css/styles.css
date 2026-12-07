@@ -37,6 +37,8 @@
   --shadow-sm: 3px 3px 0 var(--shadow-ink);
   --shadow-lg: 10px 10px 0 var(--shadow-ink);
   --ring-track: rgba(24, 19, 16, 0.13);
+  --band-bg: #181310;
+  --band-fg: #fffaf0;
 
   /* قياسات */
   --radius: 16px;
@@ -83,6 +85,8 @@
 
   --shadow-ink: #000000;
   --ring-track: rgba(242, 231, 212, 0.16);
+  --band-bg: #0b0907;
+  --band-fg: #f8f0e2;
 }
 
 /* ---------- أساسيات ---------- */
@@ -1092,8 +1096,8 @@ p {
   flex-wrap: wrap;
   padding: 16px 20px;
   margin-bottom: 26px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--band-bg);
+  color: var(--band-fg);
   border: 2px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -1226,7 +1230,7 @@ p {
   margin-top: 1px;
   font-family: var(--font-fr);
   direction: ltr;
-  text-align: start;
+  text-align: right;
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -1337,7 +1341,7 @@ p {
   display: block;
   font-family: var(--font-fr);
   direction: ltr;
-  text-align: start;
+  text-align: right;
   font-size: 18px;
   letter-spacing: 0.2px;
 }
@@ -1368,6 +1372,7 @@ p {
 .gg-item b {
   font-family: var(--font-fr);
   direction: ltr;
+  text-align: right;
   font-size: 20px;
   line-height: 1.2;
 }
@@ -1380,6 +1385,7 @@ p {
 .gg-item small {
   font-family: var(--font-fr);
   direction: ltr;
+  text-align: right;
   font-size: 10px;
   color: var(--ink-soft);
   opacity: 0.8;
@@ -2667,7 +2673,9 @@ p {
   display: flex;
   flex-direction: column;
   flex: 1;
+  justify-content: center;
   gap: 12px;
+  padding-block: 6px;
 }
 
 .quiz-kicker {
@@ -2869,6 +2877,21 @@ p {
   font-size: 23px;
   font-weight: 700;
   line-height: 1.2;
+}
+
+.article-option small {
+  font-family: var(--font-ar);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  opacity: 0.75;
+  line-height: 1;
+}
+
+.article-option.correct small,
+.article-option.wrong small {
+  color: inherit;
+  opacity: 0.9;
 }
 
 .article-option .opt-key {

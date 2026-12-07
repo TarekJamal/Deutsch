@@ -629,7 +629,7 @@
         </div>
         <div class="dc-sub">${Math.round(overall * 100)}% من المنهج</div>
       </div>
-      <button class="dash-card word-card glass" data-action="speak" data-text="${attr(word.fr)}" data-lang="fr" style="text-align:start" aria-label="اسمع كلمة اليوم">
+      <button class="dash-card word-card glass" data-action="speak" data-text="${attr(word.fr)}" data-lang="de" style="text-align:start" aria-label="اسمع كلمة اليوم">
         <span class="word-play">🔊</span>
         <div class="dc-label">✨ كلمة اليوم</div>
         <div class="word-fr fr" dir="ltr">${genderBadge(word)}${esc(word.fr)}</div>
@@ -790,7 +790,7 @@
           <div class="word-ar-dict">${esc(item.ar)}</div>
         </div>
         <div class="word-actions">
-          <button class="mini-action" data-action="speak" data-text="${attr(item.fr)}" data-lang="fr" title="اسمع النطق" aria-label="اسمع النطق">🔊</button>
+          <button class="mini-action" data-action="speak" data-text="${attr(item.fr)}" data-lang="de" title="اسمع النطق" aria-label="اسمع النطق">🔊</button>
           <button class="mini-action ${fav ? "fav-on" : ""}" data-action="fav" data-fr="${attr(item.fr)}" title="أضف للمفضلة" aria-label="أضف للمفضلة">${fav ? "★" : "☆"}</button>
         </div>
       </div>
@@ -800,7 +800,7 @@
             <div class="fr" dir="ltr">${esc(item.ex)}</div>
             <div style="margin-top:2px">${esc(item.exAr)}</div>
           </div>
-          <button class="mini-action" data-action="speak" data-text="${attr(item.ex)}" data-lang="fr" title="اسمع المثال" aria-label="اسمع المثال">▶</button>
+          <button class="mini-action" data-action="speak" data-text="${attr(item.ex)}" data-lang="de" title="اسمع المثال" aria-label="اسمع المثال">▶</button>
         </div>
       </div>
     </article>`;
@@ -934,7 +934,7 @@
         <div class="setting-row">
           <div><div class="sr-label">جرّب الصوت</div><div class="sr-sub">اسمع جملة قصيرة</div></div>
           <div style="display:flex;gap:6px">
-            <button class="btn ghost tiny" data-action="test-voice" data-lang="fr">🇩🇪 ألماني</button>
+            <button class="btn ghost tiny" data-action="test-voice" data-lang="de">🇩🇪 ألماني</button>
             <button class="btn ghost tiny" data-action="test-voice" data-lang="ar">🇪🇬 عربي</button>
           </div>
         </div>
@@ -965,7 +965,7 @@
         <p>كل البيانات محفوظة محلياً في المتصفح.</p>
         <div class="setting-row"><div><div class="sr-label">النقاط</div><div class="sr-sub">إجمالي XP</div></div><span class="sr-value">${state.xp} XP</span></div>
         <div class="setting-row"><div><div class="sr-label">الكلمات</div><div class="sr-sub">كلمة وجملة تعلمتها</div></div><span class="sr-value">${state.learnedWords.length}</span></div>
-        <div class="setting-row"><div><div class="sr-label">الدروس</div><div class="sr-sub">درس مكتمل</div></div><span class="sr-value">${lessonsDone()} / ${ALL_LESSONS.length}</span></div>
+        <div class="setting-row"><div><div class="sr-label">الدروس</div><div class="sr-sub">درس مكتمل</div></div><span class="sr-value">${lessonsDone()} من ${ALL_LESSONS.length}</span></div>
         <div class="setting-row"><div><div class="sr-label">السلسلة</div><div class="sr-sub">أيام متتالية</div></div><span class="sr-value">🔥 ${state.streak.count || 0}</span></div>
         <div class="setting-row">
           <div><div class="sr-label">إعادة التعيين</div><div class="sr-sub">مسح كل التقدم نهائياً</div></div>
@@ -1001,8 +1001,8 @@
             <div class="ld-ar">الحرف بينطق «${esc(detail.name)}»</div>
           </div>
           <div class="ld-actions">
-            <button class="audio-btn small" data-action="speak" data-text="${attr(detail.letter)}" data-lang="fr" data-rate="0.8">🔊 الحرف</button>
-            <button class="audio-btn small" data-action="speak" data-text="${attr(detail.word)}" data-lang="fr">🔊 الكلمة</button>
+            <button class="audio-btn small" data-action="speak" data-text="${attr(detail.letter)}" data-lang="de" data-rate="0.8">🔊 الحرف</button>
+            <button class="audio-btn small" data-action="speak" data-text="${attr(detail.word)}" data-lang="de">🔊 الكلمة</button>
           </div>
         </div>`
       : `<div class="letter-detail glass">
@@ -1277,7 +1277,7 @@
       const art = articleOf(item);
       if (art && Math.random() < 0.22) kind = "article";
       else if (words.length >= 3 && words.length <= 6 && Math.random() < 0.24) kind = "order";
-      else kind = pick(["meaning", "french", "listen"]);
+      else kind = pick(["meaning", "german", "listen"]);
     }
     if (kind === "article") {
       const art = articleOf(item);
@@ -1360,14 +1360,14 @@
         <div class="learn-pr">${esc(item.pr)}</div>
         <div class="learn-ar">${esc(item.ar)}</div>
         <div class="learn-audio-row">
-          <button class="audio-btn" data-action="speak" data-text="${attr(item.fr)}" data-lang="fr">🔊 اسمع النطق</button>
-          <button class="audio-btn small" data-action="speak" data-text="${attr(item.fr)}" data-lang="fr" data-rate="0.6">🐢 ببطء</button>
+          <button class="audio-btn" data-action="speak" data-text="${attr(item.fr)}" data-lang="de">🔊 اسمع النطق</button>
+          <button class="audio-btn small" data-action="speak" data-text="${attr(item.fr)}" data-lang="de" data-rate="0.6">🐢 ببطء</button>
           <button class="audio-btn small" data-action="speak-ar" data-text="${attr(item.ar + ". " + item.exAr)}">🗣️ شرح بالعربي</button>
           ${canPronounce ? `<button class="audio-btn small mic-btn" data-action="pronounce" data-fr="${attr(item.fr)}">🎙️ جرّب تنطق</button>` : ""}
         </div>
         <div class="pronounce-result" id="pronounceResult"></div>
         <div class="example-box">
-          <div class="eb-fr" dir="ltr">${esc(item.ex)}<button class="eb-play" data-action="speak" data-text="${attr(item.ex)}" data-lang="fr" aria-label="اسمع المثال">▶</button></div>
+          <div class="eb-fr" dir="ltr">${esc(item.ex)}<button class="eb-play" data-action="speak" data-text="${attr(item.ex)}" data-lang="de" aria-label="اسمع المثال">▶</button></div>
           <div class="eb-ar">${esc(item.exAr)}</div>
         </div>
       </div>
@@ -1439,8 +1439,8 @@
       prompt = `<div class="qp-instruction">إيه معنى الكلمة دي؟</div>
         <div class="qp-fr">${esc(q.item.fr)}</div>
         <div class="qp-pr">${esc(q.item.pr)}</div>
-        <button class="audio-btn small" data-action="speak" data-text="${attr(q.item.fr)}" data-lang="fr" style="margin-top:6px">🔊 اسمع الكلمة</button>`;
-    } else if (q.kind === "french") {
+        <button class="audio-btn small" data-action="speak" data-text="${attr(q.item.fr)}" data-lang="de" style="margin-top:6px">🔊 اسمع الكلمة</button>`;
+    } else if (q.kind === "german") {
       prompt = `<div class="qp-instruction">اختار الترجمة الألمانية</div>
         <div class="qp-ar">${esc(q.item.ar)}</div>`;
     } else if (q.kind === "article") {
@@ -1448,10 +1448,10 @@
         <div class="qp-fr">${esc(stripArticle(q.item.fr))}</div>
         <div class="qp-ar">${esc(q.item.ar)}</div>
         <div class="qp-pr">${esc(q.item.pr)}</div>
-        <button class="audio-btn small" data-action="speak" data-text="${attr(q.item.fr)}" data-lang="fr" style="margin-top:6px">🔊 اسمع الاسم</button>`;
+        <button class="audio-btn small" data-action="speak" data-text="${attr(q.item.fr)}" data-lang="de" style="margin-top:6px">🔊 اسمع الاسم</button>`;
     } else {
       prompt = `<div class="qp-instruction">استمع للكلمة واختار اللي سمعته</div>
-        <button class="quiz-audio" data-action="speak" data-text="${attr(q.item.fr)}" data-lang="fr" aria-label="اسمع الكلمة">🔊</button>
+        <button class="quiz-audio" data-action="speak" data-text="${attr(q.item.fr)}" data-lang="de" aria-label="اسمع الكلمة">🔊</button>
         <div class="muted" style="font-size:11.5px">اضغط لإعادة السماع</div>`;
     }
 
@@ -1719,7 +1719,7 @@
         <h2>خلصت القلوب!</h2>
         <p class="res-sub">مفيش مشكلة، كلنا بنغلط ونتعلم. جرّب تاني وهتنجح 💪</p>
         <div class="result-stats">
-          <div class="result-stat"><strong>${session.correct} / ${session.answered}</strong><span>إجابات صحيحة</span></div>
+          <div class="result-stat"><strong>${session.correct} من ${session.answered}</strong><span>إجابات صحيحة</span></div>
           <div class="result-stat"><strong>+${session.earned}</strong><span>XP مكتسب</span></div>
           <div class="result-stat"><strong>${pct}%</strong><span>الدقة</span></div>
         </div>
@@ -2077,7 +2077,7 @@
     switch (action) {
       case "speak": {
         const rate = el.dataset.rate != null ? parseFloat(el.dataset.rate) : null;
-        speakText(el.dataset.text || "", el.dataset.lang || "fr", rate);
+        speakText(el.dataset.text || "", el.dataset.lang || "de", rate);
         if (el.classList.contains("audio-btn")) {
           el.classList.add("speaking");
           window.setTimeout(() => el.classList.remove("speaking"), 1000);
@@ -2199,7 +2199,7 @@
         if (currentScreen === "settings") renderSettings();
         break;
       case "test-voice": {
-        const lang = el.dataset.lang || "fr";
+        const lang = el.dataset.lang || "de";
         if (lang === "ar") {
           speakText("أهلاً بيك في برونو! جاهز تتعلم ألماني؟", "ar", 0.95);
         } else {

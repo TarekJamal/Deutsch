@@ -1,7 +1,7 @@
 /* Bruno — Service Worker
    Network-first with cache fallback, so updates appear immediately
    and the app still works offline after the first visit. */
-const CACHE_NAME = "bruno-v1";
+const CACHE_NAME = "bruno-v2";
 const ASSETS = [
   "./",
   "./index.html",
