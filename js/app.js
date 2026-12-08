@@ -1074,6 +1074,7 @@
     qStreak: 0,
     locked: false,
     newWords: [],
+    mistakes: [],
     order: null,
     match: null,
     stars: 0,
@@ -1141,6 +1142,7 @@
       qStreak: 0,
       locked: false,
       newWords: [],
+      mistakes: [],
       order: null,
       match: null,
       stars: 0,
@@ -1227,6 +1229,23 @@
       items,
       questions: items.map((it) => makeQuestion(it, "article")),
       hearts: 4,
+      phase: "quiz"
+    });
+  }
+
+  function startMistakeReview() {
+    startReviewItems(session.mistakes);
+  }
+
+  function startReviewItems(items) {
+    const list = (items || []).slice(0, 12);
+    if (!list.length) return;
+    beginSession({
+      mode: "review",
+      title: "مراجعة الأخطاء",
+      items: list,
+      questions: list.map((it) => makeQuestion(it)),
+      hearts: 5,
       phase: "quiz"
     });
   }
@@ -1502,6 +1521,9 @@
     } else {
       session.qStreak = 0;
       session.hearts = Math.max(0, session.hearts - 1);
+      if (item && !session.mistakes.some((m) => m.fr === item.fr)) {
+        session.mistakes.push(item);
+      }
       SoundKit.wrong();
     }
     save();
@@ -1712,6 +1734,9 @@
     const isLesson = session.mode === "lesson" && session.lesson;
     const next = isLesson ? getNextLesson(session.lesson.id) : null;
     const newChips = session.newWords.slice(0, 10).map((w) => `<span>${esc(w)}</span>`).join("");
+    const mistakesBtn = session.mistakes.length
+      ? `<button class="btn ghost" data-action="review-mistakes">🎯 راجع أخطاءك (${session.mistakes.length})</button>`
+      : "";
 
     if (!session.passed) {
       stage.innerHTML = `<div class="results">
@@ -1725,20 +1750,39 @@
         </div>
         <div class="result-actions">
           <button class="btn primary" data-action="repeat">🔁 حاول تاني</button>
+          ${mistakesBtn}
           <button class="btn ghost" data-action="close-lesson">إنهاء</button>
         </div>
       </div>`;
       return;
     }
 
-    const title = session.stars === 3 ? "ممتاز! درس مثالي 🌟" : session.stars === 2 ? "عمل رائع! 👏" : "خلصت الدرس! 🎉";
+    const title = isLesson
+      ? (session.stars === 3 ? "ممتاز! درس مثالي 🌟" : session.stars === 2 ? "عمل رائع! 👏" : "خلصت الدرس! 🎉")
+      : session.stars === 3
+        ? "ممتاز! جولة مثالية 🌟"
+        : session.stars === 2
+          ? "عمل رائع! 👏"
+          : session.mode === "review"
+            ? "خلصت مراجعة الأخطاء! 🎯"
+            : session.mode === "quick"
+              ? "خلصت التحدي السريع! ⚡"
+              : session.mode === "gender"
+                ? "خلصت تحدي الأدوات! 🎩"
+                : session.mode === "listen"
+                  ? "خلصت تدريب السمع! 🎧"
+                  : session.mode === "match"
+                    ? "خلصت لعبة التوصيل! 🧩"
+                    : "خلصت! 🎉";
     const sub = isLesson
       ? `أكملت درس «${session.lesson.title}» بنجاح.`
       : session.mode === "quick"
         ? "خلصت التحدي السريع. جرّب تحدي جديد لنتائج أفضل!"
         : session.mode === "gender"
           ? "خلصت تحدي الأدوات. der · die · das بقوا أقرب ليك!"
-          : "خلصت تدريب السمع. أذنك بتتعود على الألماني!";
+          : session.mode === "review"
+            ? "راجعت أخطاءك — كده المعلومة بتثبت أكتر! 💪"
+            : "خلصت تدريب السمع. أذنك بتتعود على الألماني!";
 
     stage.innerHTML = `<div class="results">
       <div class="res-mascot"><img src="assets/mascot.svg" alt="برونو" /></div>
@@ -1755,6 +1799,7 @@
       ${newChips ? `<div class="new-word-chips">${newChips}</div>` : ""}
       <div class="result-actions">
         <button class="btn ghost" data-action="repeat">🔁 ${session.mode === "lesson" ? "إعادة الدرس" : "تحدي جديد"}</button>
+        ${mistakesBtn}
         ${isLesson && next ? `<button class="btn primary" data-action="next-lesson" data-lesson="${next.id}">الدرس التالي ▶</button>` : `<button class="btn primary" data-action="home">الرئيسية 🏠</button>`}
         <button class="btn ghost" data-action="close-lesson">إنهاء</button>
       </div>
@@ -1769,6 +1814,7 @@
     else if (mode === "quick") startQuick();
     else if (mode === "listen") startListen();
     else if (mode === "gender") startGender();
+    else if (mode === "review") startReviewItems(session.items);
     else if (mode === "match") startMatch();
   }
 
@@ -2144,6 +2190,10 @@
         break;
       case "repeat":
         repeatSession();
+        break;
+      case "review-mistakes":
+        SoundKit.click();
+        startMistakeReview();
         break;
       case "next-lesson":
         startLesson(el.dataset.lesson);
